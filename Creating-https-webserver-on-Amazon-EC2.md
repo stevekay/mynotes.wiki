@@ -1,5 +1,3 @@
-# Creating https webserver on Amazon EC2
-
 ##Summary
 
 Guide to setting up an Amazon EC2 server running a secure webserver.
