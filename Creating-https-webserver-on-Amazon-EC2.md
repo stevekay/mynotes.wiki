@@ -43,6 +43,10 @@
 
  ```ShellSession 
  # /opt/letsencrypt/letsencrypt-auto --debug
+ Bootstrapping dependencies via Amazon Linux...
+ yum is /usr/bin/yum
+ Loaded plugins: priorities, update-motd, upgrade-helper
+ ...
  #
  ```
 
