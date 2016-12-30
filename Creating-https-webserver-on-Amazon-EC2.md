@@ -91,12 +91,6 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
 
 ## Links
 
- Ports | Protocol | Source | launch-wizard-3
- :---: | :------: | :----: | :-------------:
- 80 | tcp | 0.0.0.0/0 | ✔
- 22 | tcp | 12.34.56.0/24 | ✔
- 443 | tcp | 0.0.0.0/0 | ✔
-
 URL | Title
 --- | -----
 [https://letsencrypt.org/](https://letsencrypt.org/) | Let's Encrypt 
