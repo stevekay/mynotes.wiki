@@ -16,7 +16,7 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
  Ports | Protocol | Source | launch-wizard-3
  :---: | :------: | :----: | :-------------:
  80 | tcp | 0.0.0.0/0 | ✔
- 22 | tcp | 12.34.56.0/24 | ✔
+ 22 | tcp | 150.160.170.0/24 | ✔
  443 | tcp | 0.0.0.0/0 | ✔
 
 * Ensure your domain 'A' record points at the public IP of your EC2 instance.
@@ -36,15 +36,6 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
  #
  ```
 
-* Configure httpd to *also* listen on 443 for https, rather than just 80 for http.
-
- ```ShellSession
- # sed -i '/^Listen 80/a Listen 443' /etc/httpd/conf/httpd.conf
- #
- ```
-
-
-
 * Install Let's Encrypt
 
  ```ShellSession
@@ -55,7 +46,9 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
 * Configure Let's Encrypt
 
  ```ShellSession 
- # /opt/letsencrypt/letsencrypt-auto --debug --domains www.mydomain.co.uk --email myname@myemail.co.uk
+ # /opt/letsencrypt/letsencrypt-auto --debug \
+     --domains www.mydomain.co.uk \
+     --email myname@myemail.co.uk
  Bootstrapping dependencies via Amazon Linux...
  yum is /usr/bin/yum
  Loaded plugins: priorities, update-motd, upgrade-helper
@@ -63,47 +56,15 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
  #
  ```
 
+* When prompted "We were unable to find a vhost with a ServerName or Address of www.mydomain.co.uk", just select the ssl.conf line, twice.
 
-* Edit `/etc/httpd/conf/httpd.conf`
- - add Listen 443
- - add VirtualHost section
+* When prompted "Please choose whether HTTPS access is required or optional", choose "Secure" to force http connections to redirect to https.
 
-<VirtualHost 52.209.197.95:443>
-        ServerAdmin webmaster@hostmauritius.com
-        ServerName www.hpjc.co.uk:443
-        DocumentRoot /var/www/hpjc
-        <Directory />
-                Options FollowSymLinks
-                AllowOverride None
-        </Directory>
-        <Directory /var/www/www.hostmauritius.com/>
-                Options Indexes FollowSymLinks MultiViews
-                AllowOverride None
-                Order allow,deny
-                allow from all
-        </Directory>
-        ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
-        <Directory "/usr/lib/cgi-bin">
-                AllowOverride None
-                Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
-                Order allow,deny
-                Allow from all
-        </Directory>
-        ErrorLog /var/log/apache2/error.log
-        # Possible values include: debug, info, notice, warn, error, crit,
-        # alert, emerg.
-        LogLevel warn
-        CustomLog /var/log/apache2/ssl_access.log combined
-        Alias /doc/ "/usr/share/doc/"
-        <Directory "/usr/share/doc/">
-                Options Indexes MultiViews FollowSymLinks
-                AllowOverride None
-                Order deny,allow
-                Deny from all
-                Allow from 127.0.0.0/255.0.0.0 ::1/128
-        </Directory>
-        SSLEngine on
-</VirtualHost>
+* When prompted "Congratulations! You have successfully enabled https://www.mydomain.co.uk", select OK.
+
+* Optionally test the configuration by pointing browser at https://www.ssllabs.com/ssltest/analyze.html?d=www.mydomain.co.uk
+
+* Optionally further test the configuration by pointing browser at https://www.mydomain.co.uk
 
 ## Links
 
@@ -111,6 +72,4 @@ URL | Title
 --- | -----
 [https://letsencrypt.org/](https://letsencrypt.org/) | Let's Encrypt 
 [https://aws.amazon.com/console/](https://aws.amazon.com/console/) | Amazon Web Services console
-
-
 
