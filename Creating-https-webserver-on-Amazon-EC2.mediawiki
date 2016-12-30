@@ -1,6 +1,6 @@
 =Creating https webserver on Amazon EC2=
 
-==Pre-requisites==
+==Prerequisites==
 
 * EC2 instance.  This AMI version used when writing this doc. 
 
@@ -32,9 +32,9 @@
     443	        tcp	        0.0.0.0/0           ✔
 
 * Ensure your domain 'A' record points at the public IP of your EC2 instance.
-* Install Apache, mod_ssl, python27-devel
+* Install Apache, mod_ssl.
 
-    # yum install -q -y httpd mod_ssl python27-devel
+    # yum install -q -y httpd mod_ssl 
     #
 
 * Edit `/etc/httpd/conf/httpd.conf`
