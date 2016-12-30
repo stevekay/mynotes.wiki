@@ -20,12 +20,30 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
  443 | tcp | 0.0.0.0/0 | ✔
 
 * Ensure your domain 'A' record points at the public IP of your EC2 instance.
+
+ ```ShellSession
+ # getent hosts www.mydomain.co.uk 
+ 12.34.56.78 www.mydomain.co.uk
+ # curl -w "\n" http://169.254.169.254/latest/meta-data/public-ipv4
+ 12.34.56.78
+ #
+ ```
+
 * Install httpd, mod_ssl and git.
 
  ```ShellSession
  # yum install -q -y httpd mod_ssl git
  #
  ```
+
+* Configure httpd to *also* listen on 443 for https, rather than just 80 for http.
+
+ ```ShellSession
+ # sed -i '/^Listen 80/a Listen 443' /etc/httpd/conf/httpd.conf
+ #
+ ```
+
+
 
 * Install Let's Encrypt
 
@@ -37,7 +55,7 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
 * Configure Let's Encrypt
 
  ```ShellSession 
- # /opt/letsencrypt/letsencrypt-auto --debug
+ # /opt/letsencrypt/letsencrypt-auto --debug --domains www.mydomain.co.uk --email myname@myemail.co.uk
  Bootstrapping dependencies via Amazon Linux...
  yum is /usr/bin/yum
  Loaded plugins: priorities, update-motd, upgrade-helper
