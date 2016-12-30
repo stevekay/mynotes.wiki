@@ -56,11 +56,11 @@ Guide to setting up an Amazon EC2 server running a secure webserver.
  #
  ```
 
-* When prompted "We were unable to find a vhost with a ServerName or Address of www.mydomain.co.uk", just select the ssl.conf line, twice.
+* When prompted `We were unable to find a vhost with a ServerName or Address of www.mydomain.co.uk`, just select the ssl.conf line, twice.
 
-* When prompted "Please choose whether HTTPS access is required or optional", choose "Secure" to force http connections to redirect to https.
+* When prompted `Please choose whether HTTPS access is required or optional`, select `Secure` to force http connections to redirect to https.
 
-* When prompted "Congratulations! You have successfully enabled https://www.mydomain.co.uk", select OK.
+* When prompted `Congratulations! You have successfully enabled https://www.mydomain.co.uk`, select `OK`.
 
 * Optionally test the configuration by pointing browser at https://www.ssllabs.com/ssltest/analyze.html?d=www.mydomain.co.uk
 
