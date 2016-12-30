@@ -1,41 +1,51 @@
-=Creating https webserver on Amazon EC2=
+# Creating https webserver on Amazon EC2
 
-==Prerequisites==
+## Prerequisites
 
 * EC2 instance.  This AMI version used when writing this doc. 
 
-    # uname -a
-    Linux ip-172-31-44-99 4.4.35-33.55.amzn1.x86_64 #1 SMP Tue Dec 6 20:30:04 UTC 2016 x86_64 x86_64 x86_64 GNU/Linux
-    # cat /etc/os-release
-    NAME="Amazon Linux AMI"
-    VERSION="2016.09"
-    ID="amzn"
-    ID_LIKE="rhel fedora"
-    VERSION_ID="2016.09"
-    PRETTY_NAME="Amazon Linux AMI 2016.09"
-    ANSI_COLOR="0;33"
-    CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
-    HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
-    #
+ ![ami](https://github.com/stevekay/misc-notes/blob/master/ami.PNG)
+
+ ```ShellSession
+ # uname -a
+ Linux ip-172-31-44-99 4.4.35-33.55.amzn1.x86_64 #1 SMP Tue Dec 6 20:30:04 UTC 2016 x86_64 x86_64 x86_64 GNU/Linux
+ ```
 
 * A registered domain name.
 
-==Steps==
+##Steps
 
 * Create EC2 instance.
 * Set security group to permit inbound ssh (from your ISP's subnet), plus inbound http+https from anywhere.
 
-    Security Groups associated with i-06d2535e470123456
-    Ports	Protocol	Source	       launch-wizard-3
-    80	        tcp	        0.0.0.0/0	    ✔
-    22	        tcp	        12.34.56.0/24       ✔
-    443	        tcp	        0.0.0.0/0           ✔
+ Ports | Protocol | Source | launch-wizard-3
+ :---: | :------: | :----: | :-------------:
+ 80 | tcp | 0.0.0.0/0 | ✔
+ 22 | tcp | 12.34.56.0/24 | ✔
+ 443 | tcp | 0.0.0.0/0 | ✔
 
 * Ensure your domain 'A' record points at the public IP of your EC2 instance.
-* Install Apache, mod_ssl.
+* Install httpd, mod_ssl and git.
 
-    # yum install -q -y httpd mod_ssl 
-    #
+ ```ShellSession
+ # yum install -q -y httpd mod_ssl git
+ #
+ ```
+
+* Install Let's Encrypt
+
+ ```ShellSession
+ # git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+ #
+ ```
+
+* Configure Let's Encrypt
+
+ ```ShellSession 
+ # /opt/letsencrypt/letsencrypt-auto --debug
+ #
+ ```
+
 
 * Edit `/etc/httpd/conf/httpd.conf`
  - add Listen 443
@@ -81,6 +91,3 @@
 
 
 
-* git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
-
-* /opt/letsencrypt/letsencrypt-auto --debug
