@@ -1,0 +1,20 @@
+# LG OLED55B6V
+
+## nmap probing
+
+````
+[root@localhost ~]# nmap 192.168.0.9
+
+Starting Nmap 6.40 ( http://nmap.org ) at 2017-01-07 17:40 GMT
+Nmap scan report for 192.168.0.9
+Host is up (1.4s latency).
+Not shown: 996 closed ports
+PORT     STATE    SERVICE
+514/tcp  filtered shell
+3000/tcp open     ppp
+3001/tcp open     nessus
+9998/tcp open     distinct32
+
+Nmap done: 1 IP address (1 host up) scanned in 15.09 seconds
+[root@localhost ~]#
+````
