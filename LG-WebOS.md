@@ -18,3 +18,20 @@ PORT     STATE    SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 15.09 seconds
 [root@localhost ~]#
 ````
+
+# Port 514
+
+
+# Port 3000
+
+````
+[root@localhost ~]# wget -qO - http://192.168.0.9:3000
+Hello world
+[root@localhost ~]#
+````
+
+# Port 3001
+
+No response via wget.
+
+
