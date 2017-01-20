@@ -38,6 +38,10 @@ No response via wget.
 ## Install Apache
 
 ````
+[steve@localhost ~]$ cat /etc/centos-release
+CentOS Linux release 7.3.1611 (Core)
+[steve@localhost ~]$ uname -sr
+Linux 3.10.0-514.6.1.el7.x86_64
 [steve@localhost ~]$ sudo yum install httpd
 [steve@localhost ~]$ sudo systemctl enable httpd.service
 [steve@localhost ~]$ sudo systemctl start httpd.service
