@@ -291,3 +291,9 @@ run_test();
 ## also
 
 https://github.com/aurodionov/lgtv2/blob/master/README.md
+..which is forked from...
+https://github.com/GermanBluefox/lgtv2
+...which is forked from...
+https://github.com/hobbyquaker/lgtv2
+...which is forked from
+(not maintained any more) : https://github.com/msloth/lgtv.js
