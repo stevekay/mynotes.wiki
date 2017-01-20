@@ -116,3 +116,107 @@ Jan 20 20:16:19 <--- received: {"type":"response","id":"1","payload":{"returnVal
 Jan 20 20:16:19 LG TV disconnected
 [root@localhost html]#
 ````
+
+## Port 2013 now open, once paired
+````
+[root@localhost html]# nmap 192.168.0.7
+
+Starting Nmap 6.40 ( http://nmap.org ) at 2017-01-20 20:21 GMT
+Nmap scan report for 192.168.0.7
+Host is up (0.91s latency).
+Not shown: 995 closed ports
+PORT     STATE    SERVICE
+514/tcp  filtered shell
+2013/tcp open     raid-am
+3000/tcp open     ppp
+3001/tcp open     nessus
+9998/tcp open     distinct32
+
+Nmap done: 1 IP address (1 host up) scanned in 6.54 seconds
+[root@localhost html]#
+````
+
+## Try port 2013
+
+````
+[root@localhost html]# curl 192.168.0.7:2013
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns="urn:schemas-upnp-org:device-1-0" xmlns:dlna="urn:schemas-dlna-org:device-1-0" xmlns:pnpx="http://schemas.microsoft.com/windows/pnpx/2005/11" xmlns:df="http://schemas.microsoft.com/windows/2008/09/devicefoundation">
+  <specVersion>
+    <major>1</major>
+    <minor>0</minor>
+  </specVersion>
+  <device>
+    <deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType>
+    <friendlyName>mylgtv</friendlyName>
+    <manufacturer>LG Electronics.</manufacturer>
+    <manufacturerURL>http://www.lge.com</manufacturerURL>
+    <modelDescription>LG WebOSTV DMRplus</modelDescription>
+    <modelName>LG TV</modelName>
+    <modelURL></modelURL>
+    <modelNumber>1.0</modelNumber>
+    <serialNumber></serialNumber>
+    <UDN>uuid:64002ed1-6728-0ae7-5874-2e86e086a6c0</UDN>
+    <pnpx:X_compatibleId>MS_DigitalMediaDeviceClass_DMR_V001</pnpx:X_compatibleId>
+    <pnpx:X_deviceCategory>MediaDevices</pnpx:X_deviceCategory>
+    <df:X_deviceCategory>Multimedia.DMR</df:X_deviceCategory>
+    <df:X_modelId>LG Digital Media Renderer TV</df:X_modelId>
+    <lge:X_LG_DLNA_DOC xmlns:lge="urn:lge-com:device-1-0">1.0</lge:X_LG_DLNA_DOC>
+    <dlna:X_DLNADOC xmlns:dlna="urn:schemas-dlna-org:device-1-0">DMR-1.50</dlna:X_DLNADOC>
+    <iconList>
+      <icon>
+        <mimetype>image/jpeg</mimetype>
+        <width>48</width>
+        <height>48</height>
+        <depth>24</depth>
+        <url>/dmrIcon_48.jpeg</url>
+      </icon>
+      <icon>
+        <mimetype>image/jpeg</mimetype>
+        <width>120</width>
+        <height>120</height>
+        <depth>24</depth>
+        <url>/dmrIcon_120.jpeg</url>
+      </icon>
+      <icon>
+        <mimetype>image/png</mimetype>
+        <width>48</width>
+        <height>48</height>
+        <depth>24</depth>
+        <url>/dmrIcon_48.png</url>
+      </icon>
+      <icon>
+        <mimetype>image/png</mimetype>
+        <width>120</width>
+        <height>120</height>
+        <depth>8</depth>
+        <url>/dmrIcon_120.png</url>
+      </icon>
+    </iconList>
+    <serviceList>
+      <service>
+        <serviceType>urn:schemas-upnp-org:service:AVTransport:1</serviceType>
+        <serviceId>urn:upnp-org:serviceId:AVTransport</serviceId>
+        <SCPDURL>/AVTransport/64002ed1-6728-0ae7-5874-2e86e086a6c0/scpd.xml</SCPDURL>
+        <controlURL>/AVTransport/64002ed1-6728-0ae7-5874-2e86e086a6c0/control.xml</controlURL>
+        <eventSubURL>/AVTransport/64002ed1-6728-0ae7-5874-2e86e086a6c0/event.xml</eventSubURL>
+      </service>
+      <service>
+        <serviceType>urn:schemas-upnp-org:service:ConnectionManager:1</serviceType>
+        <serviceId>urn:upnp-org:serviceId:ConnectionManager</serviceId>
+        <SCPDURL>/ConnectionManager/64002ed1-6728-0ae7-5874-2e86e086a6c0/scpd.xml</SCPDURL>
+        <controlURL>/ConnectionManager/64002ed1-6728-0ae7-5874-2e86e086a6c0/control.xml</controlURL>
+        <eventSubURL>/ConnectionManager/64002ed1-6728-0ae7-5874-2e86e086a6c0/event.xml</eventSubURL>
+      </service>
+      <service>
+        <serviceType>urn:schemas-upnp-org:service:RenderingControl:1</serviceType>
+        <serviceId>urn:upnp-org:serviceId:RenderingControl</serviceId>
+        <SCPDURL>/RenderingControl/64002ed1-6728-0ae7-5874-2e86e086a6c0/scpd.xml</SCPDURL>
+        <controlURL>/RenderingControl/64002ed1-6728-0ae7-5874-2e86e086a6c0/control.xml</controlURL>
+        <eventSubURL>/RenderingControl/64002ed1-6728-0ae7-5874-2e86e086a6c0/event.xml</eventSubURL>
+      </service>
+    </serviceList>
+  </device>
+</root>
+[root@localhost html]#
+````
