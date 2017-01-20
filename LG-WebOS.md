@@ -286,3 +286,8 @@ var run_test = function() {
 run_test();
 [root@localhost html]#
 ````
+
+
+## also
+
+https://github.com/aurodionov/lgtv2/blob/master/README.md
