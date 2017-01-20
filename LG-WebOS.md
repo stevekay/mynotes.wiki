@@ -34,4 +34,15 @@ Hello world
 
 No response via wget.
 
+# Controlling TV from web page
+## Install Apache
+
+````
+[steve@localhost ~]$ sudo yum install httpd
+[steve@localhost ~]$ sudo systemctl enable httpd.service
+[steve@localhost ~]$ sudo systemctl start httpd.service
+[steve@localhost ~]$ sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
+[steve@localhost ~]$ sudo firewall-cmd --reload
+[steve@localhost ~]$ 
+
 
