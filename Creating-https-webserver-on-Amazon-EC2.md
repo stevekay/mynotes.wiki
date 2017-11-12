@@ -1,8 +1,8 @@
-##Summary
+## Summary
 
 Guide to setting up an Amazon EC2 server running a secure webserver.
 
-##Steps
+## Steps
 
 * Create EC2 instance.  This version used when writing this doc.
  ![ami](https://github.com/stevekay/misc-notes/blob/master/ami.PNG)
